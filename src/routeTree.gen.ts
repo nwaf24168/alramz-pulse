@@ -21,6 +21,7 @@ import { Route as AppMaintenanceRouteImport } from './routes/_app.maintenance'
 import { Route as AppCallCenterRouteImport } from './routes/_app.call-center'
 import { Route as AppAuditLogRouteImport } from './routes/_app.audit-log'
 import { Route as AppAiChatRouteImport } from './routes/_app.ai-chat'
+import { Route as ApiPublicSeedUsersRouteImport } from './routes/api/public/seed-users'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -81,6 +82,11 @@ const AppAiChatRoute = AppAiChatRouteImport.update({
   path: '/ai-chat',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiPublicSeedUsersRoute = ApiPublicSeedUsersRouteImport.update({
+  id: '/api/public/seed-users',
+  path: '/api/public/seed-users',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/reports': typeof AppReportsRoute
   '/settings': typeof AppSettingsRoute
   '/zendesk': typeof AppZendeskRoute
+  '/api/public/seed-users': typeof ApiPublicSeedUsersRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/settings': typeof AppSettingsRoute
   '/zendesk': typeof AppZendeskRoute
   '/': typeof AppIndexRoute
+  '/api/public/seed-users': typeof ApiPublicSeedUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/_app/settings': typeof AppSettingsRoute
   '/_app/zendesk': typeof AppZendeskRoute
   '/_app/': typeof AppIndexRoute
+  '/api/public/seed-users': typeof ApiPublicSeedUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/zendesk'
+    | '/api/public/seed-users'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/zendesk'
     | '/'
+    | '/api/public/seed-users'
   id:
     | '__root__'
     | '/_app'
@@ -164,11 +175,13 @@ export interface FileRouteTypes {
     | '/_app/settings'
     | '/_app/zendesk'
     | '/_app/'
+    | '/api/public/seed-users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
+  ApiPublicSeedUsersRoute: typeof ApiPublicSeedUsersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAiChatRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/public/seed-users': {
+      id: '/api/public/seed-users'
+      path: '/api/public/seed-users'
+      fullPath: '/api/public/seed-users'
+      preLoaderRoute: typeof ApiPublicSeedUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -291,6 +311,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
+  ApiPublicSeedUsersRoute: ApiPublicSeedUsersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
