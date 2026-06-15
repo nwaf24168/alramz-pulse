@@ -37,7 +37,7 @@ function SettingsPage() {
   const perms = useQuery({
     queryKey: ["permissions_catalog"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("permissions_catalog").select("*").order("module");
+      const { data, error } = await supabase.from("permissions_catalog").select("*").order("resource_type");
       if (error) throw error;
       return data ?? [];
     },
