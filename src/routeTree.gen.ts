@@ -9,61 +9,310 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppZendeskRouteImport } from './routes/_app.zendesk'
+import { Route as AppSettingsRouteImport } from './routes/_app.settings'
+import { Route as AppReportsRouteImport } from './routes/_app.reports'
+import { Route as AppNpsNewRouteImport } from './routes/_app.nps-new'
+import { Route as AppNpsAfterYearRouteImport } from './routes/_app.nps-after-year'
+import { Route as AppMaintenanceRouteImport } from './routes/_app.maintenance'
+import { Route as AppCallCenterRouteImport } from './routes/_app.call-center'
+import { Route as AppAuditLogRouteImport } from './routes/_app.audit-log'
+import { Route as AppAiChatRouteImport } from './routes/_app.ai-chat'
+import { Route as ApiPublicSeedUsersRouteImport } from './routes/api/public/seed-users'
 
-const IndexRoute = IndexRouteImport.update({
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppZendeskRoute = AppZendeskRouteImport.update({
+  id: '/zendesk',
+  path: '/zendesk',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNpsNewRoute = AppNpsNewRouteImport.update({
+  id: '/nps-new',
+  path: '/nps-new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNpsAfterYearRoute = AppNpsAfterYearRouteImport.update({
+  id: '/nps-after-year',
+  path: '/nps-after-year',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMaintenanceRoute = AppMaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCallCenterRoute = AppCallCenterRouteImport.update({
+  id: '/call-center',
+  path: '/call-center',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuditLogRoute = AppAuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAiChatRoute = AppAiChatRouteImport.update({
+  id: '/ai-chat',
+  path: '/ai-chat',
+  getParentRoute: () => AppRoute,
+} as any)
+const ApiPublicSeedUsersRoute = ApiPublicSeedUsersRouteImport.update({
+  id: '/api/public/seed-users',
+  path: '/api/public/seed-users',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/login': typeof LoginRoute
+  '/ai-chat': typeof AppAiChatRoute
+  '/audit-log': typeof AppAuditLogRoute
+  '/call-center': typeof AppCallCenterRoute
+  '/maintenance': typeof AppMaintenanceRoute
+  '/nps-after-year': typeof AppNpsAfterYearRoute
+  '/nps-new': typeof AppNpsNewRoute
+  '/reports': typeof AppReportsRoute
+  '/settings': typeof AppSettingsRoute
+  '/zendesk': typeof AppZendeskRoute
+  '/api/public/seed-users': typeof ApiPublicSeedUsersRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/ai-chat': typeof AppAiChatRoute
+  '/audit-log': typeof AppAuditLogRoute
+  '/call-center': typeof AppCallCenterRoute
+  '/maintenance': typeof AppMaintenanceRoute
+  '/nps-after-year': typeof AppNpsAfterYearRoute
+  '/nps-new': typeof AppNpsNewRoute
+  '/reports': typeof AppReportsRoute
+  '/settings': typeof AppSettingsRoute
+  '/zendesk': typeof AppZendeskRoute
+  '/': typeof AppIndexRoute
+  '/api/public/seed-users': typeof ApiPublicSeedUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/ai-chat': typeof AppAiChatRoute
+  '/_app/audit-log': typeof AppAuditLogRoute
+  '/_app/call-center': typeof AppCallCenterRoute
+  '/_app/maintenance': typeof AppMaintenanceRoute
+  '/_app/nps-after-year': typeof AppNpsAfterYearRoute
+  '/_app/nps-new': typeof AppNpsNewRoute
+  '/_app/reports': typeof AppReportsRoute
+  '/_app/settings': typeof AppSettingsRoute
+  '/_app/zendesk': typeof AppZendeskRoute
+  '/_app/': typeof AppIndexRoute
+  '/api/public/seed-users': typeof ApiPublicSeedUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/ai-chat'
+    | '/audit-log'
+    | '/call-center'
+    | '/maintenance'
+    | '/nps-after-year'
+    | '/nps-new'
+    | '/reports'
+    | '/settings'
+    | '/zendesk'
+    | '/api/public/seed-users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/login'
+    | '/ai-chat'
+    | '/audit-log'
+    | '/call-center'
+    | '/maintenance'
+    | '/nps-after-year'
+    | '/nps-new'
+    | '/reports'
+    | '/settings'
+    | '/zendesk'
+    | '/'
+    | '/api/public/seed-users'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/login'
+    | '/_app/ai-chat'
+    | '/_app/audit-log'
+    | '/_app/call-center'
+    | '/_app/maintenance'
+    | '/_app/nps-after-year'
+    | '/_app/nps-new'
+    | '/_app/reports'
+    | '/_app/settings'
+    | '/_app/zendesk'
+    | '/_app/'
+    | '/api/public/seed-users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ApiPublicSeedUsersRoute: typeof ApiPublicSeedUsersRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/zendesk': {
+      id: '/_app/zendesk'
+      path: '/zendesk'
+      fullPath: '/zendesk'
+      preLoaderRoute: typeof AppZendeskRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings': {
+      id: '/_app/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/reports': {
+      id: '/_app/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/nps-new': {
+      id: '/_app/nps-new'
+      path: '/nps-new'
+      fullPath: '/nps-new'
+      preLoaderRoute: typeof AppNpsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/nps-after-year': {
+      id: '/_app/nps-after-year'
+      path: '/nps-after-year'
+      fullPath: '/nps-after-year'
+      preLoaderRoute: typeof AppNpsAfterYearRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/maintenance': {
+      id: '/_app/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof AppMaintenanceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/call-center': {
+      id: '/_app/call-center'
+      path: '/call-center'
+      fullPath: '/call-center'
+      preLoaderRoute: typeof AppCallCenterRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/audit-log': {
+      id: '/_app/audit-log'
+      path: '/audit-log'
+      fullPath: '/audit-log'
+      preLoaderRoute: typeof AppAuditLogRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ai-chat': {
+      id: '/_app/ai-chat'
+      path: '/ai-chat'
+      fullPath: '/ai-chat'
+      preLoaderRoute: typeof AppAiChatRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/public/seed-users': {
+      id: '/api/public/seed-users'
+      path: '/api/public/seed-users'
+      fullPath: '/api/public/seed-users'
+      preLoaderRoute: typeof ApiPublicSeedUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AppRouteChildren {
+  AppAiChatRoute: typeof AppAiChatRoute
+  AppAuditLogRoute: typeof AppAuditLogRoute
+  AppCallCenterRoute: typeof AppCallCenterRoute
+  AppMaintenanceRoute: typeof AppMaintenanceRoute
+  AppNpsAfterYearRoute: typeof AppNpsAfterYearRoute
+  AppNpsNewRoute: typeof AppNpsNewRoute
+  AppReportsRoute: typeof AppReportsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppZendeskRoute: typeof AppZendeskRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAiChatRoute: AppAiChatRoute,
+  AppAuditLogRoute: AppAuditLogRoute,
+  AppCallCenterRoute: AppCallCenterRoute,
+  AppMaintenanceRoute: AppMaintenanceRoute,
+  AppNpsAfterYearRoute: AppNpsAfterYearRoute,
+  AppNpsNewRoute: AppNpsNewRoute,
+  AppReportsRoute: AppReportsRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppZendeskRoute: AppZendeskRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ApiPublicSeedUsersRoute: ApiPublicSeedUsersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
