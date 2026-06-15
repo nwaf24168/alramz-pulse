@@ -108,7 +108,7 @@ function SettingsPage() {
             <CardContent>
               {(projects.data?.length ?? 0) === 0 ? <EmptyData /> : (
                 <ul className="space-y-1 text-sm">
-                  {projects.data?.map((p) => <li key={p.id} className="border rounded px-3 py-2">{p.name_ar ?? p.name_en}</li>)}
+                  {projects.data?.map((p) => <li key={p.id} className="border rounded px-3 py-2">{p.name_ar}{p.project_type ? ` — ${p.project_type}` : ""}</li>)}
                 </ul>
               )}
             </CardContent>
@@ -116,7 +116,7 @@ function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="permissions" className="mt-4">
-          <Card>
+      <Card>
             <CardHeader><CardTitle>سجل الصلاحيات</CardTitle></CardHeader>
             <CardContent>
               {(perms.data?.length ?? 0) === 0 ? <EmptyData /> : (
@@ -132,9 +132,9 @@ function SettingsPage() {
                     <tbody>
                       {perms.data?.map((p) => (
                         <tr key={p.id} className="border-t">
-                          <td className="px-3 py-2 font-mono text-xs">{p.perm_key}</td>
-                          <td className="px-3 py-2">{p.module}</td>
-                          <td className="px-3 py-2 text-muted-foreground">{p.description ?? "—"}</td>
+                          <td className="px-3 py-2 font-mono text-xs">{p.resource_key}</td>
+                          <td className="px-3 py-2">{p.resource_type}</td>
+                          <td className="px-3 py-2 text-muted-foreground">{p.resource_label_ar ?? "—"}</td>
                         </tr>
                       ))}
                     </tbody>

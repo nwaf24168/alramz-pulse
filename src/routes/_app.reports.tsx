@@ -15,7 +15,7 @@ async function exportCsv(table: string) {
     if (error) throw error;
     if (!data || data.length === 0) { toast.info("لا توجد بيانات للتصدير."); return; }
     const headers = Object.keys(data[0]);
-    const rows = data.map((r) => headers.map((h) => JSON.stringify((r as Record<string, unknown>)[h] ?? "")).join(","));
+    const rows = data.map((r) => headers.map((h) => JSON.stringify((r as unknown as Record<string, unknown>)[h] ?? "")).join(","));
     const csv = [headers.join(","), ...rows].join("\n");
     const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);

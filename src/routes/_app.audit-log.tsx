@@ -78,7 +78,7 @@ function AuditPage() {
                       <span className="font-medium">{a.action}</span>
                       <span className="text-xs text-muted-foreground">{fmt.date(a.created_at)}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1">{a.entity_type} — {a.entity_id}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{a.resource} — {a.resource_id}</p>
                   </li>
                 ))}
               </ul>
